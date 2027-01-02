@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VÉRTICE — Sistema de Reconciliação de Realidades Contraditórias</title>
+  <meta name="description" content="Reconcilia afirmações contraditórias preservando conflito, evidência, fontes independentes, cópias e linha do tempo.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Kleber Digital · Future Systems Lab</p>
+      <h1>VÉRTICE</h1>
+      <p class="subtitle">Sistema de Reconciliação de Realidades Contraditórias</p>
+      <p class="lead">Quando cada fonte diz uma coisa, o VÉRTICE não apaga o conflito nem escolhe um lado no escuro: ele classifica concordância, contradição, mudança no tempo e falta de evidência — e mostra o que verificar em seguida.</p>
+      <div class="hero-badges" aria-label="Características">
+        <span>Afirmações com evidência</span><span>Cópia ≠ corroboração</span><span>Linha do tempo</span><span>Decisão sem apagar histórico</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="input-title">
+      <div class="panel-head">
+        <div>
+          <p class="step">1 · Afirme</p>
+          <h2 id="input-title">Afirmações das fontes</h2>
+        </div>
+        <button id="analyze" class="primary" type="button">Reconciliar</button>
+      </div>
+
+      <div class="examples" role="group" aria-label="Exemplos prontos">
+        <button type="button" data-example="loja">Loja / delivery</button>
+        <button type="button" data-example="cadastro">Cadastro / empresa</button>
+        <button type="button" data-example="csv">Exemplo em CSV</button>
+      </div>
+
+      <label class="sr-only" for="source">Afirmações em JSON ou CSV</label>
+      <textarea id="source" spellcheck="false" rows="20"></textarea>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <details class="help">
+        <summary>Formato das afirmações</summary>
+        <pre>[
+  {
+    "entidade": "Adega Exemplo",
+    "atributo": "horário de fechamento",
+    "valor": "23:00",
+    "fonte": "portal da loja",
+    "dataFato": "2026-12-01",
+    "dataRegistro": "2026-12-02",
+    "evidencia": "print do portal com horário visível",
+    "confiabilidade": "alta"
+  }
+]</pre>
+        <ul>
+          <li><strong>dataFato</strong> é quando o valor valia; <strong>dataRegistro</strong> é quando foi anotado.</li>
+          <li>Mesma evidência republicada conta como <strong>uma origem só</strong>: cópia não corrobora.</li>
+          <li>Confiabilidade: <code>alta</code>, <code>media</code>, <code>baixa</code> ou número de 0 a 1.</li>
+          <li>Também aceita CSV com cabeçalho separado por <code>;</code> ou <code>,</code>.</li>
+          <li>Tudo roda localmente no navegador. Nenhum dado sai da página.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="results-title">
+      <div class="panel-head">
+        <div>
+          <p class="step">2 · Reconcilie</p>
+          <h2 id="results-title">Resultado auditável</h2>
+        </div>
+      </div>
+      <div id="summary" class="summary" aria-live="polite"></div>
+      <div id="results"></div>
+    </section>
+
+    <section class="panel honesty" aria-labelledby="honesty-title">
+      <p class="step">Transparência</p>
+      <h2 id="honesty-title">O que o VÉRTICE é — e o que ainda não é</h2>
+      <div class="honesty-grid">
+        <div>
+          <h3>É</h3>
+          <ul>
+            <li>Motor determinístico de reconciliação de afirmações estruturadas.</li>
+            <li>Detector de concordância, contradição, contradição temporal e insuficiência.</li>
+            <li>Separador de origens independentes e cópias/republicações.</li>
+            <li>Registro de decisão manual sem deletar nenhuma afirmação.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ainda não é</h3>
+          <ul>
+            <li>Não descobre sozinho qual fonte mente ou está errada.</li>
+            <li>Não lê documentos, imagens ou texto livre: a entrada é estruturada.</li>
+            <li>Confiança é heurística declarada, não probabilidade calibrada.</li>
+            <li>Sem backend, login ou persistência: feche a página e a análise some.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>VÉRTICE · Kleber Digital — Future Systems Lab · protótipo funcional com testes automatizados</p>
+  </footer>
+
+  <script src="src/engine.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
