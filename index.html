@@ -1,8 +1,111 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROJECT MIRROR — Kleber Digital Future Systems Lab</title><style>:root{--c:#06b6d4}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:#070812;color:#f4f4ff}header{padding:48px 6vw;background:radial-gradient(circle at 20% 0,var(--c),transparent 45%)}h1{font-size:clamp(36px,7vw,76px);margin:8px 0;letter-spacing:-2px}.tag{color:var(--c);font-weight:800;letter-spacing:3px}main{padding:24px 6vw 60px;display:grid;gap:18px}.card{background:#12122b;border:1px solid #2a2a55;border-radius:20px;padding:22px}button{background:var(--c);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;font-size:16px}.out{white-space:pre-wrap;background:#05050f;border-radius:14px;padding:16px;min-height:120px;line-height:1.6}.bar{height:12px;background:#222244;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--c);transition:width .5s}input,select{padding:12px;border-radius:12px;border:1px solid #333366;background:#0b0b20;color:#fff;width:100%;margin:8px 0}</style></head>
-<body><header><div class="tag">KLEBER DIGITAL • FUTURE SYSTEMS LAB • 2027</div><h1>🪞 PROJECT MIRROR</h1><h2>Uma cópia digital do mundo físico</h2><p>Transforma ambientes reais em espaços 3D exploráveis, com objetos que podem ser movidos e testados.</p></header>
-<main><section class="card"><h3>▶ Demonstração ao vivo (dados fictícios)</h3><div class="bar"><i id="bar"></i></div><p><button onclick="run()">Executar demonstração</button></p><div class="out" id="out">Clique para ver PROJECT MIRROR trabalhando.</div></section>
-<section class="card"><h3>Quem pagaria por isso?</h3><p>Arquitetura, imobiliárias, engenharia e varejo.</p><h3>Por que é tecnologia de 2027?</h3><p>Agentes de IA, automação inteligente, dados em tempo real e experiência que se adapta — não um site comum, um sistema vivo.</p></section></main>
-<script>
-const steps=["Inicializando núcleo de IA…","Lendo contexto e sinais em tempo real…","Agentes especializados colaborando…","Executando ação com segurança e registro…","✅ Concluído: resultado gerado, auditável e pronto para decisão humana."];
-function run(){let i=0;const o=document.getElementById('out'),b=document.getElementById('bar');o.textContent='';const t=setInterval(()=>{o.textContent+=steps[i]+'\n';b.style.width=((i+1)/steps.length*100)+'%';i++;if(i>=steps.length)clearInterval(t)},550)}
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VÉRTICE — Sistema de Reconciliação de Realidades Contraditórias</title>
+  <meta name="description" content="Reconcilia afirmações contraditórias preservando conflito, evidência, fontes independentes, cópias e linha do tempo.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Kleber Digital · Future Systems Lab</p>
+      <h1>VÉRTICE</h1>
+      <p class="subtitle">Sistema de Reconciliação de Realidades Contraditórias</p>
+      <p class="lead">Quando cada fonte diz uma coisa, o VÉRTICE não apaga o conflito nem escolhe um lado no escuro: ele classifica concordância, contradição, mudança no tempo e falta de evidência — e mostra o que verificar em seguida.</p>
+      <div class="hero-badges" aria-label="Características">
+        <span>Afirmações com evidência</span><span>Cópia ≠ corroboração</span><span>Linha do tempo</span><span>Decisão sem apagar histórico</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="input-title">
+      <div class="panel-head">
+        <div>
+          <p class="step">1 · Afirme</p>
+          <h2 id="input-title">Afirmações das fontes</h2>
+        </div>
+        <button id="analyze" class="primary" type="button">Reconciliar</button>
+      </div>
+
+      <div class="examples" role="group" aria-label="Exemplos prontos">
+        <button type="button" data-example="loja">Loja / delivery</button>
+        <button type="button" data-example="cadastro">Cadastro / empresa</button>
+        <button type="button" data-example="csv">Exemplo em CSV</button>
+      </div>
+
+      <label class="sr-only" for="source">Afirmações em JSON ou CSV</label>
+      <textarea id="source" spellcheck="false" rows="20"></textarea>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <details class="help">
+        <summary>Formato das afirmações</summary>
+        <pre>[
+  {
+    "entidade": "Adega Exemplo",
+    "atributo": "horário de fechamento",
+    "valor": "23:00",
+    "fonte": "portal da loja",
+    "dataFato": "2026-12-01",
+    "dataRegistro": "2026-12-02",
+    "evidencia": "print do portal com horário visível",
+    "confiabilidade": "alta"
+  }
+]</pre>
+        <ul>
+          <li><strong>dataFato</strong> é quando o valor valia; <strong>dataRegistro</strong> é quando foi anotado.</li>
+          <li>Mesma evidência republicada conta como <strong>uma origem só</strong>: cópia não corrobora.</li>
+          <li>Confiabilidade: <code>alta</code>, <code>media</code>, <code>baixa</code> ou número de 0 a 1.</li>
+          <li>Também aceita CSV com cabeçalho separado por <code>;</code> ou <code>,</code>.</li>
+          <li>Tudo roda localmente no navegador. Nenhum dado sai da página.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="results-title">
+      <div class="panel-head">
+        <div>
+          <p class="step">2 · Reconcilie</p>
+          <h2 id="results-title">Resultado auditável</h2>
+        </div>
+      </div>
+      <div id="summary" class="summary" aria-live="polite"></div>
+      <div id="results"></div>
+    </section>
+
+    <section class="panel honesty" aria-labelledby="honesty-title">
+      <p class="step">Transparência</p>
+      <h2 id="honesty-title">O que o VÉRTICE é — e o que ainda não é</h2>
+      <div class="honesty-grid">
+        <div>
+          <h3>É</h3>
+          <ul>
+            <li>Motor determinístico de reconciliação de afirmações estruturadas.</li>
+            <li>Detector de concordância, contradição, contradição temporal e insuficiência.</li>
+            <li>Separador de origens independentes e cópias/republicações.</li>
+            <li>Registro de decisão manual sem deletar nenhuma afirmação.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ainda não é</h3>
+          <ul>
+            <li>Não descobre sozinho qual fonte mente ou está errada.</li>
+            <li>Não lê documentos, imagens ou texto livre: a entrada é estruturada.</li>
+            <li>Confiança é heurística declarada, não probabilidade calibrada.</li>
+            <li>Sem backend, login ou persistência: feche a página e a análise some.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>VÉRTICE · Kleber Digital — Future Systems Lab · protótipo funcional com testes automatizados</p>
+  </footer>
+
+  <script src="src/engine.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
